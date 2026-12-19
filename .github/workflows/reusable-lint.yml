@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v6.0.2
 
       - name: Setup Nix
-        uses: metacraft-labs/nixos-modules/.github/setup-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@5792ad7ad9075e433acfe56c09043fda3aa8ae29 # main
         with:
           push-to-cache: false
           nix-github-token: ${{ secrets.NIX_GITHUB_TOKEN }}
