@@ -15,7 +15,6 @@ jobs:
       NIX_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CREATE_PR_APP_ID: ${{ secrets.CREATE_PR_APP_ID }}
       CREATE_PR_APP_PRIVATE_KEY: ${{ secrets.CREATE_PR_APP_PRIVATE_KEY }}
-      GIT_GPG_SIGNING_SECRET_KEY: ${{ secrets.GIT_GPG_SIGNING_SECRET_KEY }}
     with:
       runner: '["self-hosted", "Linux", "x86-64-v2"]'
       sign-commits: true
