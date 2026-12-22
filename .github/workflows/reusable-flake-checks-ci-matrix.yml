@@ -98,18 +98,21 @@ jobs:
             is_commit_sha "${GITHUB_WORKFLOW_SHA:-}"; then
             mcl_ref="$GITHUB_WORKFLOW_SHA"
           else
-            echo "::warning title=MCL workflow ref fallback::Could not read a valid nixos-modules workflow SHA from GitHub Actions context; using main"
-            mcl_ref="main"
+            # The tool lives in metacraft-labs/devops-modules (formerly
+            # nixos-modules), which has no `main`. Fall back to the same
+            # devops-modules commit the setup-nix steps are pinned to.
+            echo "::warning title=MCL workflow ref fallback::Could not read a valid nixos-modules workflow SHA from GitHub Actions context; using devops-modules d23a2edd"
+            mcl_ref="d23a2edd79e82d5812a1a161e88fa3c46dddb00b"
           fi
 
-          if ! is_commit_sha "$mcl_ref" && [[ "$mcl_ref" != "main" ]]; then
-            echo "::warning title=Invalid MCL workflow ref::Ignoring invalid workflow ref '$mcl_ref'; using main"
-            mcl_ref="main"
+          if ! is_commit_sha "$mcl_ref"; then
+            echo "::warning title=Invalid MCL workflow ref::Ignoring invalid workflow ref '$mcl_ref'; using devops-modules d23a2edd"
+            mcl_ref="d23a2edd79e82d5812a1a161e88fa3c46dddb00b"
           fi
 
           {
             printf 'workflow_sha=%s\n' "$mcl_ref"
-            printf 'mcl_flake_cmd=nix run --accept-flake-config github:metacraft-labs/nixos-modules/%s#mcl\n' "$mcl_ref"
+            printf 'mcl_flake_cmd=nix run --accept-flake-config github:metacraft-labs/devops-modules/%s#mcl-devops\n' "$mcl_ref"
           } >> "$GITHUB_OUTPUT"
 
   post-initial-comment:
