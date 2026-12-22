@@ -121,7 +121,7 @@ jobs:
       pull-requests: write
     steps:
       - name: 'Post initial package status comment'
-        uses: metacraft-labs/nixos-modules/.github/sticky-comment@main
+        uses: metacraft-labs/devops-modules/.github/sticky-comment@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           message: |
             Thanks for your Pull Request!
@@ -137,7 +137,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Setup Nix
-        uses: metacraft-labs/nixos-modules/.github/setup-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with: &setup-nix-no-push
           push-to-cache: false
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
@@ -157,7 +157,7 @@ jobs:
 
       - name: Post CI matrix comment
         if: steps.generate-matrix.outputs.full_matrix
-        uses: metacraft-labs/nixos-modules/.github/sticky-comment@main
+        uses: metacraft-labs/devops-modules/.github/sticky-comment@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           path: comment.md
 
@@ -174,7 +174,7 @@ jobs:
       matrix: ${{fromJSON(needs.shard-matrix.outputs.eval_matrix)}}
     steps:
       - name: Setup Nix
-        uses: metacraft-labs/nixos-modules/.github/setup-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           push-to-cache: false
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
@@ -218,7 +218,7 @@ jobs:
       needs.eval-matrix.result == 'success'
     steps:
       - name: Setup Nix
-        uses: metacraft-labs/nixos-modules/.github/setup-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           push-to-cache: false
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
@@ -295,7 +295,7 @@ jobs:
         run: ${{ needs.compute-mcl-ref.outputs.mcl_flake_cmd }} print-table
 
       - name: Post CI matrix comment
-        uses: metacraft-labs/nixos-modules/.github/sticky-comment@main
+        uses: metacraft-labs/devops-modules/.github/sticky-comment@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           path: comment.md
 
@@ -338,7 +338,7 @@ jobs:
 
       - name: Setup Nix
         if: ${{ !matrix.noop }}
-        uses: metacraft-labs/nixos-modules/.github/setup-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           push-to-cache: false
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
@@ -619,7 +619,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Setup Nix
-        uses: metacraft-labs/nixos-modules/.github/setup-nix@main
+        uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           push-to-cache: false
           trusted-public-keys: ${{ vars.TRUSTED_PUBLIC_KEYS }}
@@ -640,7 +640,7 @@ jobs:
         run: ${{ needs.compute-mcl-ref.outputs.mcl_flake_cmd }} print-table
 
       - name: Update GitHub Comment
-        uses: metacraft-labs/nixos-modules/.github/sticky-comment@main
+        uses: metacraft-labs/devops-modules/.github/sticky-comment@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
           path: comment.md
 
